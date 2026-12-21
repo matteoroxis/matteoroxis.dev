@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matteo Rossi — Solution Architect</title>
+<meta name="description" content="Matteo Rossi, Senior Solution Architect. Articles on enterprise and application architecture, scalable distributed systems in the cloud and AI architectures, with Java, Spring and MongoDB.">
+<link rel="canonical" href="https://matteoroxis.dev/">
+<meta name="theme-color" content="#0b0d10">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matteo Rossi">
+<meta property="og:url" content="https://matteoroxis.dev/">
+<meta property="og:title" content="Matteo Rossi — Solution Architect">
+<meta property="og:description" content="Architecture for what gets built next and what's running today. Enterprise and application architecture, scalable cloud systems and AI architectures.">
+<meta property="og:image" content="https://matteoroxis.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matteo Rossi, Senior Solution Architect — Architecture for what gets built next and what's running today.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@matteo_roxis">
+<meta name="twitter:creator" content="@matteo_roxis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d10; --bg2:#11151a; --fg:#eef1f4; --muted:#8a94a0; --line:#1f262e;
+    --accent:#c6f36b; --accent2:#6be3f3; --accent3:#f39b6b;
+    --serif:"Instrument Serif", Georgia, serif;
+    --sans:"Inter Tight", system-ui, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#000}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px;position:relative}
+
+  /* blueprint grid */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);opacity:.55}
+  main,header,footer{position:relative;z-index:1}
+
+  /* nav */
+  header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,13,16,.6);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+  .logo{font-family:var(--mono);font-size:14px;display:flex;align-items:center;gap:10px}
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);animation:pulse 2.4s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  nav a{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-left:22px;transition:color .2s}
+  nav a:hover{color:var(--accent)}
+  @media(max-width:560px){nav a:not(:last-child){display:none}}
+
+  /* hero */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;padding:60px 0}
+  #net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero .wrap{z-index:1;width:100%}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid rgba(198,243,107,.3);background:rgba(198,243,107,.06);padding:6px 12px;border-radius:999px;margin-bottom:28px}
+  .hero h1{font-weight:600;font-size:clamp(42px,8.5vw,104px);line-height:.95;letter-spacing:-.035em;margin:0 0 28px;max-width:14ch}
+  .hero h1 .ser{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rot{font-family:var(--mono);font-size:clamp(14px,2.2vw,18px);color:var(--muted);margin:0 0 34px;min-height:1.6em}
+  .rot b{color:var(--fg);font-weight:500}
+  .rot .cur{display:inline-block;width:.6em;height:1.05em;background:var(--accent);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{font-family:var(--mono);font-size:13px;padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:rgba(17,21,26,.7);transition:.2s}
+  .btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#0b0d10;border-color:var(--accent);font-weight:500}
+  .btn.primary:hover{color:#0b0d10;box-shadow:0 10px 30px -8px rgba(198,243,107,.6)}
+    .hero-grid h1{max-width:13ch;font-size:clamp(42px,6.6vw,84px)}
+  .me{display:flex;align-items:center;gap:26px;margin-bottom:36px}
+  .avatar{position:relative;width:168px;height:168px;flex:none;border-radius:50%;padding:3px;
+    background:conic-gradient(from 200deg,var(--accent),var(--accent2),var(--accent))}
+  .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center;display:block;
+    background:radial-gradient(circle at 50% 30%,#2a3a2c,#121619 70%);transition:transform .4s}
+  .avatar:hover img{transform:scale(1.06)}
+  .status{position:absolute;right:11px;bottom:12px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+  .me-name{font-weight:600;font-size:24px;letter-spacing:-.01em}
+  .me-role{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:2px}
+  @media(max-width:560px){.me{gap:16px}.avatar{width:104px;height:104px}.status{right:4px;bottom:6px;width:17px;height:17px}.me-name{font-size:19px}.me-role{font-size:12px}}
+  @media(max-width:860px){.hero{min-height:auto;padding:50px 0 80px}}
+  .scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--muted);z-index:1;letter-spacing:.2em}
+
+  /* marquee */
+  .marquee{overflow:hidden;border-block:1px solid var(--line);margin:0;padding:18px 0;background:var(--bg2)}
+  .marquee .track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite}
+  .marquee span{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--muted);white-space:nowrap}
+  .marquee span::after{content:"✳";font-style:normal;color:var(--accent);margin-left:44px;font-size:18px;vertical-align:middle}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* sections */
+  section{padding:90px 0 0}
+  .sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+  .eyebrow{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+  h2{font-size:clamp(34px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0}
+  h2 em{font-family:var(--serif);font-weight:400}
+
+  /* featured */
+  .featured{display:grid;grid-template-columns:1.3fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg2);margin-bottom:28px;transition:border-color .3s}
+  .featured:hover{border-color:rgba(198,243,107,.5)}
+  .featured .art{position:relative;min-height:280px;background:radial-gradient(circle at 30% 30%,rgba(198,243,107,.18),transparent 60%),radial-gradient(circle at 75% 70%,rgba(107,227,243,.15),transparent 55%),#0e1216}
+  .featured .art svg{position:absolute;inset:0;width:100%;height:100%}
+  .featured .body{padding:30px;display:flex;flex-direction:column;justify-content:center}
+  .featured .t{font-size:clamp(26px,3.2vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:10px 0 14px}
+  .featured .d{color:var(--muted);margin:0 0 20px}
+  .arrow{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  @media(max-width:760px){.featured{grid-template-columns:1fr}.featured .art{min-height:200px}}
+
+  /* filters */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+  .search{flex:1 1 240px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--fg);font:14px var(--mono)}
+  .search:focus{outline:none;border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+  .chip{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+  .chip:hover{color:var(--fg)}
+  .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{position:relative;display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--bg2);overflow:hidden;transition:transform .25s,border-color .25s;min-height:240px}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(198,243,107,.10),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .card:hover{transform:translateY(-4px);border-color:#2f3a45}
+  .card:hover::before{opacity:1}
+  .card .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .pf{display:inline-flex;align-items:center;gap:7px;color:var(--fg)}
+  .pf i{width:8px;height:8px;border-radius:2px;background:var(--c,var(--accent))}
+  .card .t{font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:18px 0 10px}
+  /* the title link stretches over the whole card, so other links inside it stay valid HTML */
+  .card .t a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+  .card .t a:focus-visible{outline:none}
+  .card:focus-within{border-color:var(--accent)}
+  .card .d{color:var(--muted);font-size:14.5px;margin:0 0 18px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(255,255,255,.04);border-radius:6px;padding:3px 8px}
+  .todo{font-family:var(--mono);font-size:10.5px;color:var(--accent3);border:1px dashed var(--accent3);border-radius:5px;padding:1px 6px}
+  .also{position:relative;z-index:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px}
+  .also a:hover{color:var(--accent)}
+  .also a{text-decoration:underline;text-underline-offset:3px}
+  .pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:26px}
+  .pager:empty{display:none}
+  .pager button{font-family:var(--mono);font-size:12.5px;min-width:36px;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);cursor:pointer;transition:.2s}
+  .pager button:hover:not(:disabled){color:var(--fg);border-color:#2f3a45}
+  .pager button[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .pager button:disabled{opacity:.35;cursor:default}
+  .pager .count{font-family:var(--mono);font-size:11.5px;color:var(--muted);width:100%;text-align:center;margin-top:4px}
+  .empty{color:var(--muted);font-family:var(--serif);font-style:italic;font-size:22px;padding:30px 0}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+  .about p{color:#c3cad2;font-size:17px;margin:0 0 16px}
+  .about p strong{color:var(--fg);font-weight:500}
+  .code{border:1px solid var(--line);border-radius:16px;background:#0e1216;overflow:hidden;font-family:var(--mono);font-size:13px}
+  .code .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+  .code .bar i{width:10px;height:10px;border-radius:50%;background:#2a323b}
+  .code .bar span{margin-left:8px}
+  .code pre{margin:0;padding:18px;line-height:1.75;white-space:pre-wrap}
+  .k{color:var(--accent2)} .s{color:var(--accent)} .c{color:#56606b} .o{color:var(--accent3)}
+  @media(max-width:860px){.about{grid-template-columns:1fr}}
+
+  /* experience */
+  .timeline{position:relative;margin-left:8px;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),var(--line) 30%,var(--line))}
+  .job{position:relative;padding:0 0 44px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-39px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid #3a4652}
+  .job.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(198,243,107,.15),0 0 18px var(--accent)}
+  .job .when{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .job.now .when b{color:var(--accent);font-weight:500}
+  .sector{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}
+  .job-head{display:flex;align-items:center;gap:14px;margin:10px 0 14px}
+  .co-logo{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;padding:7px;display:grid;place-items:center}
+  .co-logo img{width:32px;height:32px;object-fit:contain;display:block}
+  .co-logo.mono{background:var(--bg);border:1px solid #2f3a45;padding:0;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--accent)}
+  .job .role{font-size:clamp(22px,2.6vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 2px}
+  .job .co{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--accent2);margin:0}
+  .job .desc{color:#c3cad2;max-width:68ch;margin:0 0 14px}
+  .job ul{margin:0 0 16px;padding:0;list-style:none;max-width:68ch}
+  .job li{position:relative;padding-left:22px;color:#c3cad2;margin-bottom:6px;font-size:15.5px}
+  .job li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--mono);font-size:13px;top:2px}
+  .job.card-like{border:1px solid var(--line);background:var(--bg2);border-radius:18px;padding:24px 24px 22px;margin-bottom:28px}
+  .job.card-like::before{left:-40px;top:30px}
+
+  /* contact */
+  .contact{margin:110px 0 0;padding:60px 30px;border:1px solid var(--line);border-radius:26px;text-align:center;
+    background:radial-gradient(ellipse at 50% 120%,rgba(198,243,107,.18),transparent 60%),var(--bg2)}
+  .contact h2{margin-bottom:14px}
+  .contact p{color:var(--muted);margin:0 auto 28px;max-width:46ch}
+  .contact .cta{justify-content:center}
+
+  footer{padding:40px 0 50px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="dot"></span>matteo.rossi</a>
+    <nav><a href="#about">about</a><a href="#writing">writing</a><a href="#experience">experience</a><a href="#contact">contact →</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="top">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <div class="me">
+          <div class="avatar"><img src="avatar.webp" alt="Matteo Rossi"><span class="status" title="probably drawing a diagram"></span></div>
+          <div><div class="me-name">Matteo Rossi</div><div class="me-role">Senior Solution Architect · Bologna</div></div>
+        </div>
+        <h1>Architecture for what gets built next and <span class="ser">what's running today</span>.</h1>
+        <p class="rot">currently overthinking: <b id="word"></b><span class="cur"></span></p>
+        <div class="cta">
+          <a class="btn primary" href="#writing">Read the articles ↓</a>
+          <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll">SCROLL</div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sh reveal"><div><p class="eyebrow">// about</p><h2>Hi, I'm <em>Matteo</em>.</h2></div></div>
+      <div class="about">
+        <div class="reveal">
+          <p>I'm a computer engineer and a <strong>Senior Solution Architect</strong> in the insurance sector. I design enterprise and application architectures, mostly distributed cloud systems that have to scale, and more and more often architectures with AI at their centre. The longer version is <a href="#experience" style="text-decoration:underline;text-underline-offset:3px">below</a>.</p>
+          <p>I started writing to put some order into the problems I run into at work. It also turned out to be a decent cure for shyness, which I didn't see coming.</p>
+          <p>My process is unglamorous: get curious, dig into it in theory and in code, draw far too many diagrams, then write. Outside of architecture, <strong>music</strong> — and occasionally the two collide.</p>
+        </div>
+        <div class="code reveal">
+          <div class="bar"><i></i><i></i><i></i><span>matteo.yaml</span></div>
+<pre><span class="k">role</span>: <span class="s">Senior Solution Architect</span>
+<span class="k">based_in</span>: <span class="s">Bologna, IT</span>
+<span class="k">focus</span>:
+  - <span class="s">enterprise &amp; application architecture</span>
+  - <span class="s">scalable distributed systems</span>
+  - <span class="s">AI architectures</span>
+<span class="k">cloud</span>: [<span class="s">Azure</span>, <span class="s">AWS</span>]
+<span class="k">stack</span>:
+  - <span class="s">Java</span>
+  - <span class="s">Spring Boot</span> / <span class="s">Spring AI</span>
+  - <span class="s">MongoDB</span>
+<span class="k">writes_about</span>:
+  - <span class="s">distributed systems</span>
+  - <span class="s">access control</span>
+  - <span class="s">RAG &amp; AI apps</span>
+<span class="k">recognition</span>: <span class="s">MongoDB Creator of the Month</span>
+</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="wrap">
+      <div class="sh reveal">
+        <div><p class="eyebrow">// writing</p><h2>Things I've <em>written down</em></h2></div>
+      </div>
+      <a class="featured reveal" id="featured" target="_blank" rel="noopener"></a>
+      <div class="controls reveal">
+        <input class="search" id="q" type="search" placeholder="grep articles…" aria-label="Search articles">
+        <div class="chips" id="platforms" role="group" aria-label="Filter by platform"></div>
+        <div class="chips" id="topics" role="group" aria-label="Filter by topic"></div>
+      </div>
+      <div class="grid" id="list"></div>
+      <nav class="pager" id="pager" aria-label="Articles pages"></nav>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sh reveal"><div><p class="eyebrow">// experience</p><h2>Where I've <em>been building</em></h2></div></div>
+      <div class="timeline" id="jobs"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="contact reveal" id="contact">
+      <p class="eyebrow">// contact</p>
+      <h2>Let's <em>talk architecture</em>.</h2>
+      <p>Questions about an article, an idea for a talk, or just a diagram you want a second opinion on.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/matteo-rossi-280391" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://x.com/matteo_roxis" target="_blank" rel="noopener">X ↗</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Matteo Rossi</span><span>no CMS was harmed in the making of this site</span></div></footer>
+
+<script>
+/* ------------------------------------------------------------
+   ARTICLES — the only thing to edit when you publish something.
+   date: YYYY-MM-DD (or YYYY-MM / YYYY if unknown)
+   featured: true → shown in the big card (else: most recent)
+   art: "cache" | "mcp" → doodle in the featured card (default: cache)
+   todo: true → still missing info
+------------------------------------------------------------- */
+const ARTICLES = [
+  {
+    title: "Propagating User Identity Through an Agentic Workflow",
+    url: "https://medium.com/mongodb/propagating-user-identity-through-an-agentic-workflow-d19dff24e54c",
+    platform: "Medium", date: "2026",
+    summary: "Carrying the user's identity through every step of an agentic workflow.",
+    tags: ["ai", "security", "mongodb"],
+    todo: true
+  },
+  {
+    title: "Adding Cost Metering and LLM Spend Visibility to a Multi-Agent System",
+    url: "https://medium.com/towards-artificial-intelligence/adding-cost-metering-and-llm-spend-visibility-to-a-multi-agent-system-38e2d8591fb1",
+    platform: "Towards AI", date: "2026",
+    summary: "Per-key attribution breaks down once several agents share the same API keys. A thin metering layer around each LLM call records token counts and runtime context, prices the call and stores it in MongoDB, or derives the same data from OpenTelemetry GenAI spans.",
+    tags: ["ai", "operations", "mongodb"],
+    todo: true
+  },
+  {
+    title: "Persistent Memory for Claude Code on MongoDB Atlas",
+    url: "https://medium.com/towards-artificial-intelligence/persistent-memory-for-claude-code-on-mongodb-atlas-0114a796467c",
+    platform: "Towards AI", date: "2026",
+    summary: "Giving Claude Code a memory that survives between sessions, with MongoDB Atlas behind it.",
+    tags: ["ai", "mongodb"],
+    todo: true
+  },
+  {
+    title: "Operations Assistant: Atlas Agent Engine in Practice",
+    url: "https://medium.com/mongodb/operations-assistant-atlas-agent-engine-in-practice-28932e70ff8c",
+    platform: "Medium", date: "2026",
+    summary: "An operations assistant built on Atlas Agent Engine.",
+    tags: ["ai", "mongodb", "operations"],
+    todo: true
+  },
+  {
+    title: "Two Agents Are Better Than One: Agent-to-Agent Communication with A2A",
+    url: "https://medium.com/mongodb/two-agents-are-better-than-one-agent-to-agent-communication-with-a2a-c919830ed252",
+    platform: "Medium", date: "2026",
+    summary: "Two agents working together through the A2A protocol.",
+    tags: ["ai", "distributed systems", "mongodb"],
+    todo: true
+  },
+  {
+    title: "Bedrock Owns the Model, Atlas Owns the Data: Amazon Bedrock and MongoDB Atlas with Spring AI",
+    url: "https://medium.com/mongodb/bedrock-owns-the-model-atlas-owns-the-data-amazon-bedrock-and-mongodb-atlas-with-spring-ai-fba54b45fc84",
+    platform: "Medium", date: "2026",
+    summary: "Amazon Bedrock for the models, MongoDB Atlas for the data, wired together with Spring AI.",
+    tags: ["ai", "aws", "mongodb", "spring"],
+    todo: true
+  },
+  {
+    title: "Running the MCP Gateway and Registry on MongoDB Atlas",
+    url: "https://medium.com/mongodb/running-the-mcp-gateway-and-registry-on-mongodb-atlas-0473bc654f46",
+    platform: "Medium", date: "2026",
+    summary: "The MCP Gateway and Registry with MongoDB Atlas as its storage layer.",
+    tags: ["ai", "mongodb", "architecture"],
+    todo: true
+  },
+  {
+    title: "Workload Authorization Grant: giving AI agents their own OAuth identity",
+    url: "https://www.linkedin.com/pulse/workload-authorization-grant-giving-ai-agents-own-oauth-matteo-rossi-1smoe/",
+    platform: "LinkedIn", date: "2026-12-11",
+    summary: "AI agents today borrow a user's token or share one API key. The WAG IETF draft gives each agent a short-lived JWT of its own, exchanged for an access token through RFC 7523, and comes with limits worth knowing.",
+    tags: ["ai", "security"]
+  },
+  {
+    title: "Serverless Integration Tests on a GitHub Runner with AWS Emulator",
+    url: "https://www.linkedin.com/pulse/serverless-integration-tests-github-runner-aws-emulator-matteo-rossi-xgymc/",
+    platform: "LinkedIn", date: "2026-11-20",
+    summary: "A DynamoDB-backed serverless API tested in GitHub Actions against AWS's official local emulator, with no AWS account or Docker, plus a capability gate for what the emulator can't run yet.",
+    tags: ["aws", "operations"]
+  },
+  {
+    title: "Distributed Cache Invalidation Patterns",
+    url: "https://foojay.io/today/distributed-cache-invalidation-patterns/",
+    platform: "Foojay", date: "2026-04", art: "cache",
+    summary: "TTL, cache-aside, event-based invalidation, versioned keys and multi-layer caching — with Spring Boot, Redis and Kafka examples.",
+    tags: ["distributed systems", "caching", "spring"],
+    also: [{ label: "NLJUG", url: "https://nljug.org/?p=11249" }],
+    todo: true
+  },
+  {
+    title: "Role-Based Access Control in Java Applications",
+    url: "https://foojay.io/today/role-based-access-control-in-java-applications/",
+    platform: "Foojay", date: "2026",
+    summary: "Designing and implementing RBAC in Java applications, backed by MongoDB.",
+    tags: ["security", "java", "mongodb"],
+    todo: true
+  },
+  {
+    title: "Building an Intelligent Document Processing Pipeline with MongoDB Atlas",
+    url: "https://dev.to/mongodb/building-an-intelligent-document-processing-pipeline-with-mongodb-atlas-4nnh",
+    platform: "dev.to", date: "2026-10-01",
+    summary: "Invoices, delivery notes and contracts classified by content, with every extracted value tied to its evidence. Atlas Vector Search, Voyage AI embeddings, schema validation and a human review queue, plus when a plain parser is still the better choice.",
+    tags: ["ai", "mongodb", "vector search"]
+  },
+  {
+    title: "When Your Agents Go Dark: Observability in Multi-Agent Systems with OpenTelemetry",
+    url: "https://pub.towardsai.net/when-your-agents-go-dark-observability-in-multi-agent-systems-with-opentelemetry-5454668c6360",
+    platform: "Towards AI", date: "2026-07",
+    summary: "Multi-agent systems have the same blind spots microservices had. Tracing agents end to end with OpenTelemetry and its GenAI semantic conventions, with Java examples.",
+    tags: ["ai", "operations", "java"],
+    todo: true
+  },
+  {
+    title: "Version Controlling Your Agents: Deployment, Rollback and Safe Promotion Patterns",
+    url: "https://pub.towardsai.net/version-controlling-your-agents-deployment-rollback-and-safe-promotion-patterns-6b7107dbe82a",
+    platform: "Towards AI", date: "2026",
+    summary: "Agent-as-Code applied to releases: every change produces a new immutable version, the previous one stays as the rollback target, and promotion to production goes through automated gates.",
+    tags: ["ai", "operations"],
+    todo: true
+  },
+  {
+    title: "MCP in the Java World: Bringing Architectural Strategy to LLM Integrations",
+    url: "https://www.infoq.com/articles/mcp-java-architectural-strategy-llm-integrations/",
+    platform: "InfoQ", date: "2026-04-27", featured: true, art: "mcp",
+    summary: "The Model Context Protocol through an architect's eyes: least privilege and explicit contracts applied to LLM integrations in Java.",
+    tags: ["ai", "java", "architecture"]
+  },
+  {
+    title: "Building a RAG Application with Spring Boot, Spring AI, MongoDB Atlas Vector Search, and OpenAI",
+    url: "https://www.infoq.com/articles/rag-with-spring-mongo-open-ai/",
+    platform: "InfoQ", date: "2025-10-27",
+    summary: "A retrieval-augmented generation pipeline end to end, with Spring Boot, Spring AI, MongoDB Atlas Vector Search and OpenAI.",
+    tags: ["rag", "ai", "spring", "mongodb"]
+  },
+  {
+    title: "Reactive Real-Time Notifications with SSE, Spring Boot, and Redis Pub/Sub",
+    url: "https://www.infoq.com/articles/reactive-notification-system-server-sent-events/",
+    platform: "InfoQ", date: "2024-11-21",
+    summary: "A scalable real-time notification system built on Spring WebFlux, Redis Pub/Sub and Server-Sent Events.",
+    tags: ["spring", "distributed systems", "redis"]
+  }
+];
+
+/* ------------------------------------------------------------
+   EXPERIENCE — most recent first. todo: true → placeholder.
+   sector: a string, or an array for roles that spanned several.
+   logo: path to a square-ish image; without it the card shows the company's initials.
+------------------------------------------------------------- */
+const EXPERIENCE = [
+  {
+    period: "Jun 2025 — now", current: true,
+    role: "Senior Solution Architect · Global Architecture", company: "Generali", logo: "logos/generali.svg", sector: "Insurance",
+    description: "I design enterprise and application architectures for Group programmes that span several countries: distributed systems on cloud, mostly AWS and Azure, that have to scale, with AI as part of the design.",
+    highlights: [
+      "OneFinance: design of the architecture for the new finance systems of the Group, on an Azure and Databricks data platform alongside SAP",
+      "Insurance in a Box: design of the target architecture for the rebuilt core portfolio systems",
+      "Cyber Underwriting Platform: lead architect in the design of a new underwriting platform for cyber risks",
+      "Lead architect for Group Head Office projects and new implementations"
+    ],
+    stack: ["Azure", "AWS", "Databricks", "AI", "Distributed architectures"]
+  },
+  {
+    period: "Jul 2024 — May 2025",
+    role: "Head of Solution Architecture & Technical Services", company: "Unipol Assicurazioni", logo: "logos/unipol.svg", sector: "Insurance",
+    description: "I led the Solution Architecture team, which acted as design authority on Unipol Group projects, and ran the shared technical services that application teams build on.",
+    highlights: [
+      "Architectural enablement and design authority for projects across the Group",
+      "Owned the enterprise technical services for communications dispatch, documents and agency profiling",
+      "Member of the Cloud Center of Excellence and lead of its FinOps practice",
+      "Ran technology discovery and worked on the technical capabilities that support application teams"
+    ],
+    stack: ["FinOps", "Cloud"]
+  },
+  {
+    period: "Sep 2020 — Jul 2024",
+    role: "Software Architect", company: "Unipol Assicurazioni", logo: "logos/unipol.svg", sector: ["Insurance", "Automotive"],
+    description: "Lead architect on four Group programmes, split between the insurance core and the car rental and fleet business.",
+    highlights: [
+      "Unica: the new UnipolSai multi-asset portfolio, built on a cloud-native distributed architecture",
+      "Hermes: lead architect and product owner of the Group's communications engine for SMS, email, push notifications and PEC",
+      "Unipol Rental turnaround: moved Car Server's IT systems into Group infrastructure and delivered the CRM, the reserved area and the pre-assignment assistance portals",
+      "NGA: rearchitected the fleet car portfolio for large customers"
+    ],
+    stack: ["Cloud-native", "Microservices", "Event-driven"]
+  },
+  {
+    period: "Oct 2017 — Aug 2020",
+    role: "Software Architect", company: "Blue Reply · Reply", logo: "logos/reply.svg", sector: ["Fashion", "Insurance"],
+    description: "Consulting as integration architect and team lead, mostly for Prada and UnipolSai, plus the internal tooling we used to start microservice projects.",
+    highlights: [
+      "Prada HubMarketplace: a central hub connecting Prada's core systems to partners in Europe and Asia (Harrods, Farfetch, Brown Thomas, Alibaba, JD), built as microservices on Azure AKS",
+      "Cloud integration architect and team lead on Hermes, the UnipolSai communications engine I later took over as product owner",
+      "Multichannel integration solutions for UnipolSai on IBM Integration Bus 10",
+      "Built a Java application generator for Spring Boot and Spring Cloud microservices on Kubernetes, and wrote the blueprint for developing and running them"
+    ],
+    stack: ["Java", "Spring Boot", "Spring Cloud", "Kubernetes", "Azure AKS", "IBM Integration Bus"]
+  },
+  {
+    period: "Feb 2016 — Oct 2017",
+    role: "Software Engineer", company: "Logica Solution", sector: ["Hospitality", "Automotive"],
+    description: "Java product work for the hospitality industry, and data plumbing for connected cars.",
+    highlights: [
+      "Team lead on Booking Light, a cloud web application for managing tourist accommodation",
+      "Built the API and data ingestion platform that connected Opel OnStar to OctoTelematics",
+      "Wrote a Hadoop MapReduce application that aggregated statistics on events recorded by cars connected to OctoTelematics"
+    ],
+    stack: ["Spring Boot", "Hibernate", "Apache Wicket", "MongoDB", "PostgreSQL", "Hadoop"]
+  }
+];
+
+function renderJobs(){
+  $("#jobs").innerHTML = EXPERIENCE.map(j => `
+    <div class="job reveal ${j.current ? "now card-like" : ""}">
+      <div class="when"><b>${esc(j.period)}</b>${[].concat(j.sector).map(s => `<span class="sector">${esc(s)}</span>`).join("")}${j.todo ? '<span class="todo">to complete</span>' : ''}</div>
+      <div class="job-head">
+        ${j.logo
+          ? `<span class="co-logo"><img src="${esc(j.logo)}" alt="" width="32" height="32" loading="lazy"></span>`
+          : `<span class="co-logo mono" aria-hidden="true">${esc(j.company.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase())}</span>`}
+        <div><div class="role">${esc(j.role)}</div><p class="co">${esc(j.company)}</p></div>
+      </div>
+      <p class="desc">${esc(j.description)}</p>
+      ${j.highlights?.length ? `<ul>${j.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+      ${j.stack?.length ? `<div class="tags">${j.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
+    </div>`).join("");
+}
+
+const PLATFORM_COLORS = { "InfoQ":"#6be3f3", "Foojay":"#c6f36b", "Medium":"#eef1f4", "dev.to":"#a78bfa", "LinkedIn":"#7aa2f7", "Towards AI":"#f3d36b", "TBD":"#f39b6b" };
+const ROTATING = ["cache invalidation","access control","RAG pipelines","event-driven systems","naming things"];
+
+const PAGE_SIZE = 6;
+const state = { q:"", platform:"All", topic:"All", page:1 };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* filters */
+const platforms = [...new Set(ARTICLES.map(a => a.platform).filter(p => p !== "TBD"))].sort();
+const topics = [...new Set(ARTICLES.flatMap(a => a.tags))].sort();
+/* marquee */
+const mqItems = [...topics, "java", "spring boot", "mongodb", "architecture"];
+$("#mq").innerHTML = [...mqItems, ...mqItems].map(t => `<span>${esc(t)}</span>`).join("");
+
+/* featured */
+function renderFeatured(){
+  const f = ARTICLES.find(a => a.featured) || [...ARTICLES].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const el = $("#featured");
+  if (f.url) el.href = f.url;
+  el.innerHTML = `
+    <div class="art">${(DIAGRAMS[f.art] || DIAGRAMS.cache)()}</div>
+    <div class="body">
+      <div class="top" style="font-family:var(--mono);font-size:12px;color:var(--muted)">★ featured · ${esc(f.platform)} · ${esc(f.date)}</div>
+      <div class="t">${esc(f.title)}</div>
+      <p class="d">${esc(f.summary)}</p>
+      <span class="arrow">read it →</span>
+    </div>`;
+}
+const DIAGRAMS = { cache: cacheSVG, mcp: mcpSVG };
+function mcpSVG(){
+  // llm → mcp server → tools: calls flow out only through explicit, scoped contracts
+  const tools = [["db",60,"read"],["crm",140,"read · write"],["docs",220,"read"]];
+  return `<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid meet" fill="none" font-family="JetBrains Mono" font-size="10">
+    <defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#c6f36b"/><stop offset="1" stop-color="#6be3f3"/></linearGradient></defs>
+    <rect x="22" y="112" width="74" height="56" rx="10" stroke="#2f3a45" fill="#11151a"/>
+    <text x="59" y="137" fill="#eef1f4" text-anchor="middle">llm</text><text x="59" y="153" fill="#8a94a0" text-anchor="middle" font-size="8">agent</text>
+    <path id="m0" d="M96 140 H150" stroke="#2f3a45" stroke-dasharray="3 4"/>
+    <text x="123" y="130" fill="#8a94a0" text-anchor="middle" font-size="8">contract</text>
+    <circle r="3.5" fill="#6be3f3"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#m0"/></animateMotion></circle>
+    <rect x="150" y="108" width="112" height="64" rx="10" stroke="url(#gm)" stroke-width="1.5" fill="#11151a"/>
+    <text x="206" y="136" fill="#eef1f4" text-anchor="middle">mcp server</text><text x="206" y="153" fill="#c6f36b" text-anchor="middle" font-size="8">least privilege</text>
+    <circle cx="206" cy="140" r="40" stroke="#c6f36b" opacity=".5"><animate attributeName="r" values="34;70" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="2.8s" repeatCount="indefinite"/></circle>
+    ${tools.map(([n,y,scope],i)=>`<path id="t${i}" d="M262 140 C288 140, 282 ${y}, 300 ${y}" stroke="#2f3a45"/>
+      <circle r="3" fill="#c6f36b"><animateMotion dur="${2+i*.45}s" repeatCount="indefinite"><mpath href="#t${i}"/></animateMotion></circle>
+      <rect x="300" y="${y-17}" width="80" height="34" rx="8" stroke="#2f3a45" fill="#11151a"/>
+      <text x="340" y="${y-1}" fill="#eef1f4" text-anchor="middle">${n}</text><text x="340" y="${y+11}" fill="#8a94a0" text-anchor="middle" font-size="7.5">${scope}</text>`).join("")}
+  </svg>`;
+}
+function cacheSVG(){
+  // little architecture doodle: services → cache → db, with an animated invalidation pulse
+  return `<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid meet" fill="none" font-family="JetBrains Mono" font-size="10">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#c6f36b"/><stop offset="1" stop-color="#6be3f3"/></linearGradient></defs>
+    ${[50,140,230].map((y,i)=>`<rect x="30" y="${y-18}" width="90" height="36" rx="8" stroke="#2f3a45" fill="#11151a"/><text x="75" y="${y+4}" fill="#8a94a0" text-anchor="middle">service-${i+1}</text>
+      <path id="p${i}" d="M120 ${y} C170 ${y}, 170 140, 200 140" stroke="#2f3a45"/>
+      <circle r="3.5" fill="#c6f36b"><animateMotion dur="${2.2+i*.5}s" repeatCount="indefinite"><mpath href="#p${i}"/></animateMotion></circle>`).join("")}
+    <rect x="200" y="112" width="80" height="56" rx="10" stroke="url(#g)" stroke-width="1.5" fill="#11151a"/>
+    <text x="240" y="137" fill="#eef1f4" text-anchor="middle">cache</text><text x="240" y="153" fill="#c6f36b" text-anchor="middle" font-size="8">v42 → v43</text>
+    <path d="M280 140 H330" stroke="#2f3a45" stroke-dasharray="3 4"/>
+    <ellipse cx="355" cy="122" rx="22" ry="7" stroke="#6be3f3" fill="#11151a"/><path d="M333 122 V158 A22 7 0 0 0 377 158 V122" stroke="#6be3f3" fill="#11151a"/>
+    <text x="355" y="182" fill="#8a94a0" text-anchor="middle">db</text>
+    <circle cx="240" cy="140" r="40" stroke="#c6f36b" opacity=".5"><animate attributeName="r" values="30;70" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="2.6s" repeatCount="indefinite"/></circle>
+  </svg>`;
+}
+
+/* list */
+function chipRow(el, values, key){
+  el.innerHTML = ["All", ...values].map(v => `<button class="chip" data-v="${esc(v)}" aria-pressed="${state[key]===v}">${esc(v)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest(".chip"); if(!b) return; state[key] = b.dataset.v; state.page = 1; render(); };
+}
+function render(){
+  chipRow($("#platforms"), platforms, "platform");
+  chipRow($("#topics"), topics, "topic");
+  const q = state.q.toLowerCase();
+  const items = ARTICLES
+    .filter(a => state.platform==="All" || a.platform===state.platform)
+    .filter(a => state.topic==="All" || a.tags.includes(state.topic))
+    .filter(a => !q || (a.title+" "+a.summary+" "+a.tags.join(" ")).toLowerCase().includes(q))
+    .sort((a,b) => b.date.localeCompare(a.date));
+  if(!items.length){ $("#list").innerHTML = `<p class="empty">Nothing here. Either the filter is too strict, or I haven't written it yet.</p>`; $("#pager").innerHTML = ""; return; }
+  const pages = Math.ceil(items.length / PAGE_SIZE);
+  state.page = Math.min(Math.max(1, state.page), pages);
+  const from = (state.page - 1) * PAGE_SIZE;
+  renderPager(pages, items.length, from);
+  $("#list").innerHTML = items.slice(from, from + PAGE_SIZE).map(a => {
+    const title = a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title);
+    return `<div class="card">
+      <div class="top"><span class="pf" style="--c:${PLATFORM_COLORS[a.platform]||'#c6f36b'}"><i></i>${esc(a.platform)}</span>
+        <span>${a.todo?'<span class="todo">to complete</span> ':''}${esc(a.date)}</span></div>
+      <div class="t">${title}</div>
+      <p class="d">${esc(a.summary)}</p>
+      <div class="tags">${a.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
+      ${a.also?`<div class="also">also on ${a.also.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(", ")}</div>`:""}
+    </div>`;
+  }).join("");
+}
+$("#list").addEventListener("pointermove", e => {
+  const c = e.target.closest(".card"); if(!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX-r.left)+"px"); c.style.setProperty("--my", (e.clientY-r.top)+"px");
+});
+$("#q").addEventListener("input", e => { state.q = e.target.value; state.page = 1; render(); });
+function renderPager(pages, total, from){
+  const pager = $("#pager");
+  if(pages <= 1){ pager.innerHTML = ""; return; }
+  const p = state.page;
+  pager.innerHTML =
+    `<button data-p="${p-1}" ${p===1?"disabled":""} aria-label="Previous page">←</button>` +
+    Array.from({length:pages}, (_,i) => `<button data-p="${i+1}" ${i+1===p?'aria-current="page"':""}>${i+1}</button>`).join("") +
+    `<button data-p="${p+1}" ${p===pages?"disabled":""} aria-label="Next page">→</button>` +
+    `<span class="count">${from+1}–${Math.min(from+PAGE_SIZE,total)} of ${total}</span>`;
+}
+$("#pager").addEventListener("click", e => {
+  const b = e.target.closest("button[data-p]"); if(!b || b.disabled) return;
+  state.page = +b.dataset.p; render();
+  // bring the top of the list back into view when the new page starts above the fold
+  const top = $("#list").getBoundingClientRect().top;
+  if(top < 80) scrollTo({ top: scrollY + top - 90, behavior: reduce ? "auto" : "smooth" });
+});
+
+/* typewriter */
+(function(){
+  const el = $("#word"); let w=0, i=0, del=false;
+  if(reduce){ el.textContent = ROTATING[0]; return; }
+  (function tick(){
+    const word = ROTATING[w];
+    el.textContent = word.slice(0, i);
+    if(!del && i===word.length){ del=true; return setTimeout(tick, 1600); }
+    if(del && i===0){ del=false; w=(w+1)%ROTATING.length; }
+    i += del ? -1 : 1;
+    setTimeout(tick, del ? 35 : 75);
+  })();
+})();
+
+/* network canvas */
+(function(){
+  const cv = $("#net"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, nodes = null, dpr = Math.min(devicePixelRatio||1, 2), mouse = {x:-999,y:-999}, running = false;
+  function seed(){
+    const n = Math.round(Math.min(70, W*H/16000));
+    nodes = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3, r:Math.random()*1.6+.6, hot:Math.random()<.12}));
+  }
+  function resize(){
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if(w === W && h === H) return;
+    // mobile browsers fire resize when the address bar shows/hides (height only):
+    // keep the existing nodes then, and re-seed only when the width really changes
+    const widthChanged = w !== W;
+    W = w; H = h; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(widthChanged || !nodes) seed();
+    else for(const a of nodes) a.y = Math.min(a.y, H);
+    draw(); // resizing clears the bitmap: repaint now (matters when not animating)
+  }
+  function step(){
+    for(const a of nodes){
+      a.x+=a.vx; a.y+=a.vy;
+      if(a.x<0||a.x>W) a.vx*=-1; if(a.y<0||a.y>H) a.vy*=-1;
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i], b=nodes[j], d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){ ctx.strokeStyle=`rgba(138,148,160,${(1-d/130)*.22})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+    }
+    for(const a of nodes){
+      const dm = Math.hypot(a.x-mouse.x, a.y-mouse.y);
+      if(dm<160){ ctx.strokeStyle=`rgba(198,243,107,${(1-dm/160)*.5})`; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
+      ctx.fillStyle = a.hot ? "#c6f36b" : "rgba(238,241,244,.55)";
+      ctx.beginPath(); ctx.arc(a.x,a.y,a.hot?a.r+1:a.r,0,7); ctx.fill();
+    }
+  }
+  let raf = 0;
+  function loop(){ step(); draw(); raf = requestAnimationFrame(loop); }
+  function start(){ if(running || reduce) return; running = true; raf = requestAnimationFrame(loop); }
+  function stop(){ running = false; cancelAnimationFrame(raf); }
+  addEventListener("resize", resize);
+  cv.parentElement.addEventListener("pointermove", e => { const r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
+  cv.parentElement.addEventListener("pointerleave", () => { mouse.x=mouse.y=-999; });
+  // animate only while the hero is on screen
+  new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(cv);
+  resize();
+})();
+
+renderJobs();
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+$("#yr").textContent = new Date().getFullYear();
+renderFeatured(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Personal documents: never commit or publish (the CV has phone number and date of birth)
+*.pdf
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.auto.tfvars
+terraform.tfvars
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
