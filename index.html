@@ -206,13 +206,15 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+<!-- Umami analytics (cookieless). data-domains keeps local previews out of the stats. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="187e3bbe-8793-49d4-8c9e-75c963fa08e6" data-domains="matteoroxis.dev"></script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><span class="dot"></span>matteo.rossi</a>
-    <nav><a href="#about">about</a><a href="#writing">writing</a><a href="#experience">experience</a><a href="#contact">contact →</a></nav>
+    <nav><a href="#about" data-umami-event="nav" data-umami-event-target="about">about</a><a href="#writing" data-umami-event="nav" data-umami-event-target="writing">writing</a><a href="#experience" data-umami-event="nav" data-umami-event-target="experience">experience</a><a href="#contact" data-umami-event="nav" data-umami-event-target="contact">contact →</a></nav>
   </div>
 </header>
 
@@ -228,8 +230,8 @@
         <h1>Architecture for what gets built next and <span class="ser">what's running today</span>.</h1>
         <p class="rot">currently overthinking: <b id="word"></b><span class="cur"></span></p>
         <div class="cta">
-          <a class="btn primary" href="#writing">Read the articles ↓</a>
-          <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn primary" href="#writing" data-umami-event="hero-cta" data-umami-event-target="articles">Read the articles ↓</a>
+          <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener" data-umami-event="hero-cta" data-umami-event-target="github">GitHub ↗</a>
         </div>
       </div>
     </div>
@@ -300,9 +302,9 @@
       <h2>Let's <em>talk architecture</em>.</h2>
       <p>Questions about an article, an idea for a talk, or just a diagram you want a second opinion on.</p>
       <div class="cta">
-        <a class="btn primary" href="https://www.linkedin.com/in/matteo-rossi-280391" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn" href="https://x.com/matteo_roxis" target="_blank" rel="noopener">X ↗</a>
+        <a class="btn primary" href="https://www.linkedin.com/in/matteo-rossi-280391" target="_blank" rel="noopener" data-umami-event="contact" data-umami-event-network="linkedin">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener" data-umami-event="contact" data-umami-event-network="github">GitHub ↗</a>
+        <a class="btn" href="https://x.com/matteo_roxis" target="_blank" rel="noopener" data-umami-event="contact" data-umami-event-network="x">X ↗</a>
       </div>
     </div>
   </div>
@@ -543,6 +545,8 @@ const state = { q:"", platform:"All", topic:"All", page:1 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Umami custom events; a no-op when the script is blocked or not loaded (local previews).
+const track = (name, data) => { try { window.umami && umami.track(name, data); } catch(_){} };
 
 /* filters */
 const platforms = [...new Set(ARTICLES.map(a => a.platform).filter(p => p !== "TBD"))].sort();
@@ -556,6 +560,10 @@ function renderFeatured(){
   const f = ARTICLES.find(a => a.featured) || [...ARTICLES].sort((a,b)=>b.date.localeCompare(a.date))[0];
   const el = $("#featured");
   if (f.url) el.href = f.url;
+  el.dataset.umamiEvent = "article-open";
+  el.dataset.umamiEventTitle = f.title;
+  el.dataset.umamiEventPlatform = f.platform;
+  el.dataset.umamiEventSlot = "featured";
   el.innerHTML = `
     <div class="art">${(DIAGRAMS[f.art] || DIAGRAMS.cache)()}</div>
     <div class="body">
@@ -604,7 +612,7 @@ function cacheSVG(){
 /* list */
 function chipRow(el, values, key){
   el.innerHTML = ["All", ...values].map(v => `<button class="chip" data-v="${esc(v)}" aria-pressed="${state[key]===v}">${esc(v)}</button>`).join("");
-  el.onclick = e => { const b = e.target.closest(".chip"); if(!b) return; state[key] = b.dataset.v; state.page = 1; render(); };
+  el.onclick = e => { const b = e.target.closest(".chip"); if(!b) return; state[key] = b.dataset.v; state.page = 1; render(); track("filter", { type:key, value:b.dataset.v }); };
 }
 function render(){
   chipRow($("#platforms"), platforms, "platform");
@@ -621,14 +629,14 @@ function render(){
   const from = (state.page - 1) * PAGE_SIZE;
   renderPager(pages, items.length, from);
   $("#list").innerHTML = items.slice(from, from + PAGE_SIZE).map(a => {
-    const title = a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title);
+    const title = a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" data-umami-event="article-open" data-umami-event-title="${esc(a.title)}" data-umami-event-platform="${esc(a.platform)}" data-umami-event-slot="list">${esc(a.title)}</a>` : esc(a.title);
     return `<div class="card">
       <div class="top"><span class="pf" style="--c:${PLATFORM_COLORS[a.platform]||'#c6f36b'}"><i></i>${esc(a.platform)}</span>
         <span>${a.todo?'<span class="todo">to complete</span> ':''}${esc(a.date)}</span></div>
       <div class="t">${title}</div>
       <p class="d">${esc(a.summary)}</p>
       <div class="tags">${a.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
-      ${a.also?`<div class="also">also on ${a.also.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(", ")}</div>`:""}
+      ${a.also?`<div class="also">also on ${a.also.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener" data-umami-event="article-open" data-umami-event-title="${esc(a.title)}" data-umami-event-platform="${esc(x.label)}" data-umami-event-slot="also">${esc(x.label)}</a>`).join(", ")}</div>`:""}
     </div>`;
   }).join("");
 }
@@ -637,7 +645,13 @@ $("#list").addEventListener("pointermove", e => {
   const r = c.getBoundingClientRect();
   c.style.setProperty("--mx", (e.clientX-r.left)+"px"); c.style.setProperty("--my", (e.clientY-r.top)+"px");
 });
-$("#q").addEventListener("input", e => { state.q = e.target.value; state.page = 1; render(); });
+let searchTimer;
+$("#q").addEventListener("input", e => {
+  state.q = e.target.value; state.page = 1; render();
+  clearTimeout(searchTimer);
+  const q = state.q.trim().toLowerCase();
+  if(q.length >= 3) searchTimer = setTimeout(() => track("search", { q, results: document.querySelectorAll("#list .card").length }), 1500);
+});
 function renderPager(pages, total, from){
   const pager = $("#pager");
   if(pages <= 1){ pager.innerHTML = ""; return; }
@@ -651,6 +665,7 @@ function renderPager(pages, total, from){
 $("#pager").addEventListener("click", e => {
   const b = e.target.closest("button[data-p]"); if(!b || b.disabled) return;
   state.page = +b.dataset.p; render();
+  track("page", { page: state.page });
   // bring the top of the list back into view when the new page starts above the fold
   const top = $("#list").getBoundingClientRect().top;
   if(top < 80) scrollTo({ top: scrollY + top - 90, behavior: reduce ? "auto" : "smooth" });
@@ -728,6 +743,14 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 $("#yr").textContent = new Date().getFullYear();
 renderFeatured(); render();
+
+/* analytics: how far people get, one event per section per visit */
+const seen = new Set();
+const sio = new IntersectionObserver(es => es.forEach(e => {
+  const id = e.target.id;
+  if(e.isIntersecting && !seen.has(id)){ seen.add(id); track("section-view", { section:id }); sio.unobserve(e.target); }
+}), { threshold:.35 });
+["about","writing","experience","contact"].forEach(id => { const el = document.getElementById(id); if(el) sio.observe(el); });
 </script>
 </body>
 </html>
