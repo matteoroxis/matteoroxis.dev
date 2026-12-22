@@ -18,14 +18,15 @@ terraform {
     }
   }
 
-  # Uncomment after the first apply, then run `terraform init -migrate-state`.
-  # backend "s3" {
-  #   bucket       = "<state_bucket output>"
-  #   key          = "bootstrap.tfstate"
-  #   region       = "eu-central-1"
-  #   use_lockfile = true
-  #   encrypt      = true
-  # }
+  # State lives in the bucket this stack creates. The first apply ran with
+  # local state, then `terraform init -migrate-state` moved it here.
+  backend "s3" {
+    bucket       = "matteoroxis-dev-tfstate-474058245042"
+    key          = "bootstrap.tfstate"
+    region       = "eu-central-1"
+    use_lockfile = true
+    encrypt      = true
+  }
 }
 
 provider "aws" {
