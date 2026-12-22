@@ -49,7 +49,8 @@ locals {
   state_bucket = "${local.slug}-tfstate-${local.account_id}"
   # Must match the name computed in infra/site.
   site_bucket = "${local.slug}-site-${local.account_id}"
-  repo        = "${var.github_owner}/${var.github_repo}"
+  # OIDC subject prefix in GitHub's immutable format: owner@id/repo@id.
+  oidc_repo = "${var.github_owner}@${var.github_owner_id}/${var.github_repo}@${var.github_repo_id}"
 }
 
 # ---------------------------------------------------------------- state bucket
@@ -167,7 +168,7 @@ data "aws_iam_policy_document" "plan_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.repo}:pull_request"]
+      values   = ["repo:${local.oidc_repo}:pull_request"]
     }
   }
 }
@@ -191,7 +192,7 @@ data "aws_iam_policy_document" "deploy_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.repo}:ref:refs/heads/main"]
+      values   = ["repo:${local.oidc_repo}:ref:refs/heads/main"]
     }
   }
 }
