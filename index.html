@@ -206,13 +206,15 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+<!-- Umami analytics (cookieless). data-domains keeps local previews out of the stats. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="187e3bbe-8793-49d4-8c9e-75c963fa08e6" data-domains="matteoroxis.dev"></script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><span class="dot"></span>matteo.rossi</a>
-    <nav><a href="#about">about</a><a href="#writing">writing</a><a href="#experience">experience</a><a href="#contact">contact →</a></nav>
+    <nav><a href="#about" data-umami-event="nav" data-umami-event-target="about">about</a><a href="#writing" data-umami-event="nav" data-umami-event-target="writing">writing</a><a href="#experience" data-umami-event="nav" data-umami-event-target="experience">experience</a><a href="#contact" data-umami-event="nav" data-umami-event-target="contact">contact →</a></nav>
   </div>
 </header>
 
@@ -228,8 +230,8 @@
         <h1>Architecture for what gets built next and <span class="ser">what's running today</span>.</h1>
         <p class="rot">currently overthinking: <b id="word"></b><span class="cur"></span></p>
         <div class="cta">
-          <a class="btn primary" href="#writing">Read the articles ↓</a>
-          <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn primary" href="#writing" data-umami-event="hero-cta" data-umami-event-target="articles">Read the articles ↓</a>
+          <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener" data-umami-event="hero-cta" data-umami-event-target="github">GitHub ↗</a>
         </div>
       </div>
     </div>
@@ -300,9 +302,9 @@
       <h2>Let's <em>talk architecture</em>.</h2>
       <p>Questions about an article, an idea for a talk, or just a diagram you want a second opinion on.</p>
       <div class="cta">
-        <a class="btn primary" href="https://www.linkedin.com/in/matteo-rossi-280391" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn" href="https://x.com/matteo_roxis" target="_blank" rel="noopener">X ↗</a>
+        <a class="btn primary" href="https://www.linkedin.com/in/matteo-rossi-280391" target="_blank" rel="noopener" data-umami-event="contact" data-umami-event-network="linkedin">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/matteoroxis" target="_blank" rel="noopener" data-umami-event="contact" data-umami-event-network="github">GitHub ↗</a>
+        <a class="btn" href="https://x.com/matteo_roxis" target="_blank" rel="noopener" data-umami-event="contact" data-umami-event-network="x">X ↗</a>
       </div>
     </div>
   </div>
@@ -322,58 +324,51 @@ const ARTICLES = [
   {
     title: "Propagating User Identity Through an Agentic Workflow",
     url: "https://medium.com/mongodb/propagating-user-identity-through-an-agentic-workflow-d19dff24e54c",
-    platform: "Medium", date: "2026",
-    summary: "Carrying the user's identity through every step of an agentic workflow.",
-    tags: ["ai", "security", "mongodb"],
-    todo: true
+    platform: "Medium", date: "2026-05-15",
+    summary: "When an agent calls an API or queries a database on behalf of a user, which identity should it use? Getting that wrong opens security holes and breaks the audit trail.",
+    tags: ["ai", "security", "mongodb"]
   },
   {
     title: "Adding Cost Metering and LLM Spend Visibility to a Multi-Agent System",
     url: "https://medium.com/towards-artificial-intelligence/adding-cost-metering-and-llm-spend-visibility-to-a-multi-agent-system-38e2d8591fb1",
-    platform: "Towards AI", date: "2026",
-    summary: "Per-key attribution breaks down once several agents share the same API keys. A thin metering layer around each LLM call records token counts and runtime context, prices the call and stores it in MongoDB, or derives the same data from OpenTelemetry GenAI spans.",
-    tags: ["ai", "operations", "mongodb"],
-    todo: true
+    platform: "Towards AI", date: "2026-08-12",
+    summary: "The monthly LLM bill jumps and nobody can say which agent, user or workflow caused it. Capturing application context at every LLM call to get spend attribution in a multi-agent system, with MongoDB.",
+    tags: ["ai", "operations", "mongodb"]
   },
   {
     title: "Persistent Memory for Claude Code on MongoDB Atlas",
     url: "https://medium.com/towards-artificial-intelligence/persistent-memory-for-claude-code-on-mongodb-atlas-0114a796467c",
-    platform: "Towards AI", date: "2026",
-    summary: "Giving Claude Code a memory that survives between sessions, with MongoDB Atlas behind it.",
-    tags: ["ai", "mongodb"],
-    todo: true
+    platform: "Towards AI", date: "2026-07-30",
+    summary: "Long Claude Code sessions lose decisions and constraints made early on. A persistent memory on MongoDB Atlas, with storage, embeddings, hybrid recall and optional reranking kept close to the data.",
+    tags: ["ai", "mongodb"]
   },
   {
     title: "Operations Assistant: Atlas Agent Engine in Practice",
     url: "https://medium.com/mongodb/operations-assistant-atlas-agent-engine-in-practice-28932e70ff8c",
-    platform: "Medium", date: "2026",
-    summary: "An operations assistant built on Atlas Agent Engine.",
-    tags: ["ai", "mongodb", "operations"],
-    todo: true
+    platform: "Medium", date: "2026-12-15",
+    summary: "An agent that reads the team's Markdown runbooks and answers on-call questions with citations and commands exactly as written. Built with LangGraph and Claude, on MongoDB Atlas search and Atlas Agent Engine.",
+    tags: ["ai", "mongodb", "operations"]
   },
   {
     title: "Two Agents Are Better Than One: Agent-to-Agent Communication with A2A",
     url: "https://medium.com/mongodb/two-agents-are-better-than-one-agent-to-agent-communication-with-a2a-c919830ed252",
-    platform: "Medium", date: "2026",
-    summary: "Two agents working together through the A2A protocol.",
-    tags: ["ai", "distributed systems", "mongodb"],
-    todo: true
+    platform: "Medium", date: "2026-11-20",
+    summary: "A handoff between agents should be a contract between two services, never shared memory. The A2A 1.0 specification in practice, with two Spring Boot agents for support triage and billing.",
+    tags: ["ai", "distributed systems", "mongodb"]
   },
   {
     title: "Bedrock Owns the Model, Atlas Owns the Data: Amazon Bedrock and MongoDB Atlas with Spring AI",
     url: "https://medium.com/mongodb/bedrock-owns-the-model-atlas-owns-the-data-amazon-bedrock-and-mongodb-atlas-with-spring-ai-fba54b45fc84",
-    platform: "Medium", date: "2026",
-    summary: "Amazon Bedrock for the models, MongoDB Atlas for the data, wired together with Spring AI.",
-    tags: ["ai", "aws", "mongodb", "spring"],
-    todo: true
+    platform: "Medium", date: "2026-10-28",
+    summary: "A strict split: Bedrock gets stateless calls for embeddings and completions, while everything that has to be stored, filtered, secured or migrated stays in Atlas. Shown in a Spring Boot app built with Spring AI.",
+    tags: ["ai", "aws", "mongodb", "spring"]
   },
   {
     title: "Running the MCP Gateway and Registry on MongoDB Atlas",
     url: "https://medium.com/mongodb/running-the-mcp-gateway-and-registry-on-mongodb-atlas-0473bc654f46",
-    platform: "Medium", date: "2026",
-    summary: "The MCP Gateway and Registry with MongoDB Atlas as its storage layer.",
-    tags: ["ai", "mongodb", "architecture"],
-    todo: true
+    platform: "Medium", date: "2026-09-04",
+    summary: "Running the MCP Gateway and Registry with MongoDB Atlas as its storage backend: configuration, fixes for the prebuilt image, populating the registry and replacing the client-side search fallback with native $vectorSearch.",
+    tags: ["ai", "mongodb", "architecture"]
   },
   {
     title: "Workload Authorization Grant: giving AI agents their own OAuth identity",
@@ -392,19 +387,17 @@ const ARTICLES = [
   {
     title: "Distributed Cache Invalidation Patterns",
     url: "https://foojay.io/today/distributed-cache-invalidation-patterns/",
-    platform: "Foojay", date: "2026-04", art: "cache",
-    summary: "TTL, cache-aside, event-based invalidation, versioned keys and multi-layer caching — with Spring Boot, Redis and Kafka examples.",
+    platform: "Foojay", date: "2026-04-21", art: "cache",
+    summary: "TTL, cache-aside, event-based invalidation, versioned keys and multi-layer caching, with Spring Boot, Redis and Kafka examples.",
     tags: ["distributed systems", "caching", "spring"],
-    also: [{ label: "NLJUG", url: "https://nljug.org/?p=11249" }],
-    todo: true
+    also: [{ label: "NLJUG", url: "https://nljug.org/?p=11249" }]
   },
   {
     title: "Role-Based Access Control in Java Applications",
     url: "https://foojay.io/today/role-based-access-control-in-java-applications/",
-    platform: "Foojay", date: "2026",
-    summary: "Designing and implementing RBAC in Java applications, backed by MongoDB.",
-    tags: ["security", "java", "mongodb"],
-    todo: true
+    platform: "Foojay", date: "2026-03-05",
+    summary: "Authentication tells you who someone is; authorization decides what they may do. RBAC at the application level in Java, with user metadata in MongoDB and the authorization logic close to the core of the system.",
+    tags: ["security", "java", "mongodb"]
   },
   {
     title: "Building an Intelligent Document Processing Pipeline with MongoDB Atlas",
@@ -416,18 +409,16 @@ const ARTICLES = [
   {
     title: "When Your Agents Go Dark: Observability in Multi-Agent Systems with OpenTelemetry",
     url: "https://pub.towardsai.net/when-your-agents-go-dark-observability-in-multi-agent-systems-with-opentelemetry-5454668c6360",
-    platform: "Towards AI", date: "2026-07",
-    summary: "Multi-agent systems have the same blind spots microservices had. Tracing agents end to end with OpenTelemetry and its GenAI semantic conventions, with Java examples.",
-    tags: ["ai", "operations", "java"],
-    todo: true
+    platform: "Towards AI", date: "2026-07-21",
+    summary: "In production an agent becomes a small system of model calls, tool calls, routing, memory and retries. Once agents hand work to each other they fail like distributed systems, so they need tracing like one, with OpenTelemetry.",
+    tags: ["ai", "operations", "java"]
   },
   {
-    title: "Version Controlling Your Agents: Deployment, Rollback and Safe Promotion Patterns",
+    title: "Version-Controlling Your Agents: Deployment, Rollback, and Safe Promotion Patterns",
     url: "https://pub.towardsai.net/version-controlling-your-agents-deployment-rollback-and-safe-promotion-patterns-6b7107dbe82a",
-    platform: "Towards AI", date: "2026",
+    platform: "Towards AI", date: "2026-06-16",
     summary: "Agent-as-Code applied to releases: every change produces a new immutable version, the previous one stays as the rollback target, and promotion to production goes through automated gates.",
-    tags: ["ai", "operations"],
-    todo: true
+    tags: ["ai", "operations"]
   },
   {
     title: "MCP in the Java World: Bringing Architectural Strategy to LLM Integrations",
@@ -543,6 +534,8 @@ const state = { q:"", platform:"All", topic:"All", page:1 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Umami custom events; a no-op when the script is blocked or not loaded (local previews).
+const track = (name, data) => { try { window.umami && umami.track(name, data); } catch(_){} };
 
 /* filters */
 const platforms = [...new Set(ARTICLES.map(a => a.platform).filter(p => p !== "TBD"))].sort();
@@ -556,6 +549,10 @@ function renderFeatured(){
   const f = ARTICLES.find(a => a.featured) || [...ARTICLES].sort((a,b)=>b.date.localeCompare(a.date))[0];
   const el = $("#featured");
   if (f.url) el.href = f.url;
+  el.dataset.umamiEvent = "article-open";
+  el.dataset.umamiEventTitle = f.title;
+  el.dataset.umamiEventPlatform = f.platform;
+  el.dataset.umamiEventSlot = "featured";
   el.innerHTML = `
     <div class="art">${(DIAGRAMS[f.art] || DIAGRAMS.cache)()}</div>
     <div class="body">
@@ -604,7 +601,7 @@ function cacheSVG(){
 /* list */
 function chipRow(el, values, key){
   el.innerHTML = ["All", ...values].map(v => `<button class="chip" data-v="${esc(v)}" aria-pressed="${state[key]===v}">${esc(v)}</button>`).join("");
-  el.onclick = e => { const b = e.target.closest(".chip"); if(!b) return; state[key] = b.dataset.v; state.page = 1; render(); };
+  el.onclick = e => { const b = e.target.closest(".chip"); if(!b) return; state[key] = b.dataset.v; state.page = 1; render(); track("filter", { type:key, value:b.dataset.v }); };
 }
 function render(){
   chipRow($("#platforms"), platforms, "platform");
@@ -621,14 +618,14 @@ function render(){
   const from = (state.page - 1) * PAGE_SIZE;
   renderPager(pages, items.length, from);
   $("#list").innerHTML = items.slice(from, from + PAGE_SIZE).map(a => {
-    const title = a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title);
+    const title = a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" data-umami-event="article-open" data-umami-event-title="${esc(a.title)}" data-umami-event-platform="${esc(a.platform)}" data-umami-event-slot="list">${esc(a.title)}</a>` : esc(a.title);
     return `<div class="card">
       <div class="top"><span class="pf" style="--c:${PLATFORM_COLORS[a.platform]||'#c6f36b'}"><i></i>${esc(a.platform)}</span>
         <span>${a.todo?'<span class="todo">to complete</span> ':''}${esc(a.date)}</span></div>
       <div class="t">${title}</div>
       <p class="d">${esc(a.summary)}</p>
       <div class="tags">${a.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
-      ${a.also?`<div class="also">also on ${a.also.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(", ")}</div>`:""}
+      ${a.also?`<div class="also">also on ${a.also.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener" data-umami-event="article-open" data-umami-event-title="${esc(a.title)}" data-umami-event-platform="${esc(x.label)}" data-umami-event-slot="also">${esc(x.label)}</a>`).join(", ")}</div>`:""}
     </div>`;
   }).join("");
 }
@@ -637,7 +634,13 @@ $("#list").addEventListener("pointermove", e => {
   const r = c.getBoundingClientRect();
   c.style.setProperty("--mx", (e.clientX-r.left)+"px"); c.style.setProperty("--my", (e.clientY-r.top)+"px");
 });
-$("#q").addEventListener("input", e => { state.q = e.target.value; state.page = 1; render(); });
+let searchTimer;
+$("#q").addEventListener("input", e => {
+  state.q = e.target.value; state.page = 1; render();
+  clearTimeout(searchTimer);
+  const q = state.q.trim().toLowerCase();
+  if(q.length >= 3) searchTimer = setTimeout(() => track("search", { q, results: document.querySelectorAll("#list .card").length }), 1500);
+});
 function renderPager(pages, total, from){
   const pager = $("#pager");
   if(pages <= 1){ pager.innerHTML = ""; return; }
@@ -651,6 +654,7 @@ function renderPager(pages, total, from){
 $("#pager").addEventListener("click", e => {
   const b = e.target.closest("button[data-p]"); if(!b || b.disabled) return;
   state.page = +b.dataset.p; render();
+  track("page", { page: state.page });
   // bring the top of the list back into view when the new page starts above the fold
   const top = $("#list").getBoundingClientRect().top;
   if(top < 80) scrollTo({ top: scrollY + top - 90, behavior: reduce ? "auto" : "smooth" });
@@ -728,6 +732,14 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 $("#yr").textContent = new Date().getFullYear();
 renderFeatured(); render();
+
+/* analytics: how far people get, one event per section per visit */
+const seen = new Set();
+const sio = new IntersectionObserver(es => es.forEach(e => {
+  const id = e.target.id;
+  if(e.isIntersecting && !seen.has(id)){ seen.add(id); track("section-view", { section:id }); sio.unobserve(e.target); }
+}), { threshold:.35 });
+["about","writing","experience","contact"].forEach(id => { const el = document.getElementById(id); if(el) sio.observe(el); });
 </script>
 </body>
 </html>
