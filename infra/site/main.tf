@@ -210,7 +210,7 @@ resource "aws_cloudfront_response_headers_policy" "site" {
     }
 
     # The page uses inline <style>/<script>, Google Fonts and Umami Cloud analytics
-    # (script from cloud.umami.is; events sent to cloud.umami.is or api-gateway.umami.dev).
+    # (script from cloud.umami.is; events sent to gateway.umami.is).
     content_security_policy {
       content_security_policy = join("; ", [
         "default-src 'self'",
@@ -218,7 +218,7 @@ resource "aws_cloudfront_response_headers_policy" "site" {
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src https://fonts.gstatic.com",
         "img-src 'self' data:",
-        "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev",
+        "connect-src 'self' https://gateway.umami.is",
         "base-uri 'self'",
         "form-action 'none'",
         "frame-ancestors 'none'",
